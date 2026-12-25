@@ -1,0 +1,222 @@
+/* who made this demo: a message at the bottom that opens upwards */
+.studio-pill {
+  --studio-z: 15;
+  --studio-bg: #fffafb;
+  --studio-ink: #1a1a2e;
+  --studio-soft: #61596b;
+  --studio-line: #ffd6dc;
+  --studio-hover: #ffecef;
+  --studio-mark: #ff8fa3;
+  --studio-mark-ink: #3b0a1b;
+  --studio-cta: #1a1a2e;
+  --studio-cta-ink: #fff;
+  --studio-round: 1.75rem;
+  --studio-round-in: 1.375rem;
+  --studio-shadow: 0 14px 40px rgb(232 93 117 / 0.28);
+}
+.studio-room {
+  height: calc(var(--studio-lift, 0rem) + 5rem);
+}
+.studio-pill {
+  position: fixed;
+  z-index: var(--studio-z);
+  inset-inline: 0;
+  bottom: calc(var(--studio-lift, 0rem) + max(1rem, env(safe-area-inset-bottom)));
+  width: min(23.5rem, calc(100% - 1.5rem));
+  margin-inline: auto;
+  padding: 0.375rem;
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-round);
+  color: var(--studio-ink);
+  background: var(--studio-bg);
+  box-shadow: var(--studio-shadow);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: start;
+  opacity: 0;
+  translate: 0 150%;
+  transition: translate 0.55s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.2s;
+}
+.studio-pill[data-shown] {
+  opacity: 1;
+  translate: none;
+}
+.studio-pill :focus-visible {
+  outline: 2px solid var(--studio-ink);
+  outline-offset: 2px;
+}
+.studio-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+}
+.studio-more[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.studio-more > div {
+  overflow: hidden;
+}
+.studio-more p {
+  margin: 0;
+  padding: 0.75rem 0.75rem 0.5rem;
+  color: var(--studio-soft);
+}
+.studio-more ul {
+  margin: 0;
+  padding: 0 0.125rem 0.375rem;
+  list-style: none;
+}
+.studio-more a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.625rem;
+  border-radius: var(--studio-round-in);
+  color: inherit;
+  text-decoration: none;
+}
+.studio-more a:focus-visible {
+  outline-offset: -2px;
+}
+.studio-more a:hover {
+  background: var(--studio-hover);
+}
+.studio-more b,
+.studio-more small {
+  display: block;
+}
+.studio-more b {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.studio-more small {
+  font-size: 0.8125rem;
+  color: var(--studio-soft);
+}
+.studio-more svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: translate 0.2s;
+}
+.studio-more a:hover svg {
+  translate: 0.25rem;
+}
+.studio-bar {
+  display: flex;
+  align-items: center;
+}
+.studio-bar button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.studio-toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border-radius: var(--studio-round-in);
+  text-align: start;
+  white-space: nowrap;
+}
+.studio-toggle b {
+  font-weight: 600;
+}
+.studio-mark {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.375rem;
+  border-radius: var(--studio-round-in);
+  color: var(--studio-mark-ink);
+  background: var(--studio-mark);
+}
+.studio-cta {
+  margin-inline-start: auto;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--studio-round-in);
+  font-weight: 600;
+  color: var(--studio-cta-ink);
+  background: var(--studio-cta);
+  transition: scale 0.15s;
+}
+.studio-toggle:active .studio-cta {
+  scale: 0.96;
+}
+.studio-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.75rem;
+  border-radius: var(--studio-round-in);
+}
+.studio-close svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+@media (max-width: 24rem) {
+  .studio-pill {
+    width: calc(100% - 1rem);
+    font-size: 0.8125rem;
+  }
+  .studio-toggle {
+    gap: 0.4rem;
+    padding-inline: 0.125rem;
+  }
+  .studio-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .studio-cta {
+    padding-inline: 0.5rem;
+  }
+  .studio-close {
+    width: 2rem;
+  }
+}
+@media (max-width: 21.5rem) {
+  .studio-bar {
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-pill,
+  .studio-pill * {
+    transition: none;
+  }
+}
+
+/* the app fills a phone, so the message sits above its menu and only on the home screen;
+   on a wide screen there is room beside the app */
+.studio-room {
+  display: none;
+}
+@media (max-width: 71.99rem) {
+  :root {
+    --studio-lift: 5.5rem;
+  }
+  body:not([data-screen="home"]) .studio-pill {
+    display: none;
+  }
+}
+@media (min-width: 26.875rem) and (max-width: 71.99rem) {
+  :root {
+    --studio-lift: calc(5vh + 5.5rem);
+  }
+}
+@media (min-width: 72rem) {
+  .studio-pill {
+    inset-inline: auto 1.5rem;
+    bottom: 1.5rem;
+  }
+}

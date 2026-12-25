@@ -1,14 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import LoadingScreen from './components/LoadingScreen';
 import OnboardingScreen from './components/OnboardingScreen';
 import HomeScreen from './components/HomeScreen';
 import DetailsScreen from './components/DetailsScreen';
+import StudioPill from './components/StudioPill';
 import type { Workout, Screen } from './types';
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('loading');
   const [selectedWorkout, setSelectedWorkout] = useState<Workout | null>(null);
+
+  // the studio message keeps out of the way on screens with their own bottom buttons
+  useEffect(() => {
+    document.body.dataset.screen = screen;
+  }, [screen]);
 
   const handleLoadingComplete = () => {
     setScreen('onboarding');
@@ -33,6 +39,7 @@ export default function App() {
   };
 
   return (
+    <>
     <div className="app-container">
       <AnimatePresence mode="wait">
         {screen === 'loading' && (
@@ -56,5 +63,7 @@ export default function App() {
         )}
       </AnimatePresence>
     </div>
+    {(screen === 'home' || screen === 'details') && <StudioPill />}
+    </>
   );
 }
